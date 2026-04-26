@@ -1,0 +1,73 @@
+Stopwatch:
+
+<Stopwatch>:
+    BoxLayout:
+        orientation: "horizontal"
+        Switch:
+            size_hint: None, None
+            size: "100dp", "50dp"
+            pos_hint: {"x": 0, "top": 1}
+            active: False
+            on_active: root.switch_active(self)
+    BoxLayout:
+        orientation: "horizontal"
+        Button:
+            size_hint: None, None
+            size: "100dp", "100dp"
+            pos_hint: {"x": 0, root.block: 1}
+            background_color: 0, 0, 0, 1
+
+    BoxLayout:
+        orientation: "horizontal"
+        ToggleButton:
+            size_hint: None, None
+            size: "100dp", "100dp"
+            state: "normal"
+            pos_hint: {"x": 0, "y": 0}
+            background_color: 0, 0, 0, 1
+            on_state: root.block_click(self)
+
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint: None, None
+        size: "300dp", "100dp"
+        Label:
+            id: "Hour"
+            text: root.hour_timer
+            font_name: "fonts/Quicksand.ttf"
+            font_size: "70dp"
+            size_hint: None, None
+            size: "100dp", "100dp"
+            color: 1, 1, 1, 0.7
+        Label:
+            id: "colon"
+            text: ":"
+            font_name: "fonts/Quicksand.ttf"
+            font_size: "50dp"
+            size_hint: None, None
+            size: "25dp", "100dp"
+            color: 1, 1, 1, 0.7
+        Label:
+            id: "Min"
+            text: root.min_timer
+            font_name: "fonts/Quicksand.ttf"
+            font_size: "70dp"
+            size_hint: None, None
+            size: "100dp", "100dp"
+            color: 1, 1, 1, 0.7
+        Label:
+            id: "fullstop"
+            text: "."
+            font_name: "fonts/Quicksand.ttf"
+            font_size: "50dp"
+            size_hint: None, None
+            size: "25dp", "100dp"
+            color: 1, 1, 1, 0.7
+        Label:
+            id: "Sec"
+            text: root.sec_timer
+            font_name: "fonts/Quicksand.ttf"
+            font_size: "30dp"
+            size_hint: None, None
+            size: "50dp", "75dp"
+            color: 1, 1, 1, 0.7
